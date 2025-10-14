@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Click the Circle Game 🎯</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      font-family: "Segoe UI", sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      margin-top: 10px;
+      font-size: 2.2rem;
+    }
+    #game {
+      position: relative;
+      width: 90vw;
+      height: 60vh;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #circle {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background-color: #ff9900;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #scoreboard {
+      margin: 10px;
+      font-size: 1.2rem;
+    }
+    #startBtn {
+      background: #ff9900;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #startBtn:hover {
+      background: #ffaa33;
+    }
+  </style>
+</head>
+<body>
+  <h1>Click the Circle! 🎯</h1>
+  <div id="scoreboard">Score: 0 | Time Left: 15s</div>
+  <div id="game">
+    <div id="circle"></div>
+  </div>
+  <button id="startBtn">Start Game</button>
+
+  <script>
+    const circle = document.getElementById("circle");
+    const game = document.getElementById("game");
+    const scoreBoard = document.getElementById("scoreboard");
+    const startBtn = document.getElementById("startBtn");
+
+    let score = 0;
+    let timeLeft = 15;
+    let gameActive = false;
+    let timer;
+
+    function moveCircle() {
+      const x = Math.random() * (game.clientWidth - 50);
+      const y = Math.random() * (game.clientHeight - 50);
+      circle.style.left = `${x}px`;
+      circle.style.top = `${y}px`;
+    }
+
+    circle.addEventListener("click", () => {
+      if (!gameActive) return;
+      score++;
+      moveCircle();
+      scoreBoard.textContent = `Score: ${score} | Time Left: ${timeLeft}s`;
+    });
+
+    startBtn.addEventListener("click", () => {
+      if (gameActive) return;
+      score = 0;
+      timeLeft = 15;
+      gameActive = true;
+      scoreBoard.textContent = `Score: ${score} | Time Left: ${timeLeft}s`;
+      moveCircle();
+
+      timer = setInterval(() => {
+        timeLeft--;
+        scoreBoard.textContent = `Score: ${score} | Time Left: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          gameActive = false;
+          alert(`Time's up! Your final score is ${score} 🎉`);
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
